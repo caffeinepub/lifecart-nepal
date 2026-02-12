@@ -1,0 +1,222 @@
+{
+  "kind": "build_request",
+  "title": "LifeCart Nepal Online Store: Marketplace Catalog, 60% Off Promo, Payments (eSewa/PayPal), and WhatsApp Contact",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a cohesive, attractive visual theme for the LifeCart Nepal storefront (colors, typography, spacing, and component styling) and apply it consistently across all pages. Use an energetic retail look with a Nepal-inspired warm palette (e.g., saffron/red accents with neutral backgrounds) and avoid blue/purple as primary brand colors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create an attractive and amazing website for online store name LifeCart Nepal."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All primary pages share a consistent theme (header/footer, buttons, cards, typography, spacing).",
+        "Brand name “LifeCart Nepal” is visible in the header and metadata (page title)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement core storefront pages and navigation for a marketplace-style experience: Home, Categories, Product Listing (with filters), Product Details, Cart, Checkout, Order Confirmation, and basic informational pages (Shipping/Delivery, Returns, Contact).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create an attractive and amazing website for online store name LifeCart Nepal.",
+          "enlist all the categories and each and every items as it on Amazon, flipkart"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can navigate from Home to Categories to a Product Listing to Product Details, add items to Cart, and complete Checkout to an Order Confirmation.",
+        "Header includes search input, categories access, and cart access."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Display a site-wide promotion stating “60% off on all products” prominently (e.g., top announcement bar and/or hero section) and ensure product pricing reflects a compare-at price vs discounted price.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "60% off on all products."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A visible promotion banner appears on all pages.",
+        "Product cards and product detail pages show both compare price (strikethrough) and current reasonable/discounted price."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add clear worldwide delivery messaging across the site (e.g., “We deliver worldwide”) and a Shipping/Delivery page describing global delivery at a high level (regions, typical timelines, and a disclaimer that exact timelines vary).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Which deliver product all over the world."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Worldwide delivery message is visible on Home and Checkout pages.",
+        "A dedicated Shipping/Delivery page exists and is linked from the footer."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a product catalog data model and APIs in the Motoko backend to support marketplace-style browsing: categories, products, product images (as URLs/paths), compare price, price, descriptions, ratings (optional display), inventory (optional), and pagination/search.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Enlist at least 10000 products with compared price and reasonable price.",
+          "use the best photos, description on all the product, enlist all the categories"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes methods to list categories, list products by category with pagination, fetch product details by ID, and search products by keyword.",
+        "Data returned includes: product id, title, category, description, comparePrice, price, and at least one image reference."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Seed the application with a large catalog of at least 10,000 product entries and a comprehensive category hierarchy suitable for a general marketplace (Amazon/Flipkart-like breadth), using generated/synthetic product data (not scraped) and a reusable pool of high-quality, license-safe placeholder images.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Enlist at least 10000 products with compared price and reasonable price.",
+          "enlist all the categories and each and every items as it on Amazon, flipkart"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 10,000 products are available to browse in the UI.",
+        "Categories are visible and usable for browsing/filtering.",
+        "Product list pages remain performant via pagination/infinite scroll (no attempt to render all products at once)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement product browsing UI features: search, category filtering, sorting (e.g., price low-to-high/high-to-low), and pagination or infinite loading using React Query.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "enlist all the categories and each and every items as it on Amazon, flipkart"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Search returns matching products by title/keywords.",
+        "Users can filter by category and sort by price.",
+        "Product list loads incrementally (pagination/infinite load) and does not freeze with large catalogs."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement cart and checkout flow with customer details (name, email/phone, shipping address, country) and order summary. Orders should be stored in the backend with status “Pending Payment” after checkout submission.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Integrate payment method Esewa :- 9707119897 and paypal :- rewal1242@gmail.com."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add/remove/update quantities in cart and see totals.",
+        "Checkout collects customer + shipping details and creates an order in the backend.",
+        "Order confirmation page shows order id and payment instructions."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add payment method selection on checkout for eSewa and PayPal and present clear payment instructions using the provided identifiers: eSewa number 9707119897 and PayPal email rewal1242@gmail.com. Include a field for customers to enter a payment reference/transaction id and submit it to attach to the order.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Integrate payment method Esewa :- 9707119897 and paypal :- rewal1242@gmail.com."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout allows selecting eSewa or PayPal.",
+        "Order confirmation shows eSewa number (9707119897) and PayPal email (rewal1242@gmail.com) exactly as provided.",
+        "A payment reference/transaction id can be submitted and is persisted on the order record."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Add WhatsApp integration as a “Chat on WhatsApp” contact entry using the provided number 9707119897, implemented as a WhatsApp click-to-chat link and shown in the header/footer and Contact page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Add whatsapp integration. 9707119897"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A WhatsApp link opens WhatsApp (web/app) to chat with +9707119897 (formatted correctly for WhatsApp click-to-chat).",
+        "The WhatsApp contact is visible in at least two places (e.g., header and Contact page)."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Add static branding assets and hero imagery to support the storefront, and render them from the frontend static assets folder (do not serve images through the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "use the best photos"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are used in the UI (logo + at least one hero/banner image).",
+        "No backend endpoints are used to deliver these branding images."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for all user-facing UI text.",
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not modify files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT; compose them instead.",
+    "WhatsApp integration must be implemented as a link-based integration (no WhatsApp API/webhook).",
+    "Do not scrape or copy product data/images/descriptions from Amazon/Flipkart; seed must be synthetic and license-safe.",
+    "Do not implement third-party auth providers; only Internet Identity is allowed (not required unless explicitly added later)."
+  ],
+  "nonGoals": [
+    "Building an exact clone of Amazon or Flipkart UI/UX and feature set (e.g., seller portals, reviews moderation, recommendations engine, real-time inventory sync).",
+    "Integrating real PayPal/eSewa payment gateway APIs or automatic payment verification (provide instructions + capture reference only).",
+    "Creating 10,000 unique bespoke product photos; use a smaller pool of license-safe images reused across the catalog."
+  ],
+  "imageRequirements": {
+    "required": [
+      "LifeCart Nepal logo mark with wordmark, clean modern retail style, transparent background (lifecart-nepal-logo.dim_512x512.png)",
+      "Homepage hero banner with shopping/cart and subtle Nepal-inspired patterns, warm palette, no text (lifecart-nepal-hero.dim_1600x600.png)",
+      "Set of 8 simple category thumbnail illustrations in consistent style (lifecart-category-set-01.dim_800x800.png)"
+    ],
+    "edits": []
+  }
+}

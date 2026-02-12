@@ -1,0 +1,436 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "LifeCart Nepal Frontend: Themed Marketplace Storefront with Promo, Catalog Browsing, Cart/Checkout, Payments Instructions, and WhatsApp",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Define and apply a cohesive Nepal-inspired warm retail theme (colors/typography/spacing) and ensure LifeCart Nepal branding is visible in header and page title.",
+      "acceptanceCriteria": [
+        "All primary pages share a consistent theme (header/footer, buttons, cards, typography, spacing).",
+        "Brand name “LifeCart Nepal” is visible in the header and metadata (page title)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles and Tailwind base custom properties for a warm Nepal-inspired palette (saffron/red accents with neutral backgrounds), consistent typography, spacing, and component styling; avoid blue/purple as primary brand colors."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme tokens (colors/radius/shadows) to support the LifeCart Nepal warm retail look; keep styling consistent with shadcn-ui tokens. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root app composition with a shared layout (header/footer), set document title to “LifeCart Nepal”, and apply global layout wrappers for consistent theme across all pages. Verify the component's usage instructions before implementing (shadcn-ui layout primitives where appropriate)."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Ensure the HTML metadata/title aligns with “LifeCart Nepal” and supports consistent branding across the app."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement core storefront pages and navigation (Home, Categories, Product Listing, Product Details, Cart, Checkout, Order Confirmation, Shipping/Delivery, Returns, Contact) with header search/categories/cart access.",
+      "acceptanceCriteria": [
+        "Users can navigate from Home to Categories to a Product Listing to Product Details, add items to Cart, and complete Checkout to an Order Confirmation.",
+        "Header includes search input, categories access, and cart access."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add client-side routing and wire all required pages into navigation (Home, Categories, Listing, Details, Cart, Checkout, Confirmation, Shipping/Delivery, Returns, Contact) using a shared Layout. Verify the component's usage instructions before implementing (core-infrastructure app entry + shadcn-ui for navigation components)."
+        },
+        {
+          "path": "frontend/src/components/layout/Layout.tsx",
+          "operation": "create",
+          "description": "Create a shared page layout wrapper that renders the announcement/promo area, header, main content, and footer consistently across all routes. Verify the component's usage instructions before implementing (shadcn-ui)."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "create",
+          "description": "Implement header containing LifeCart Nepal branding, search input, categories access, and cart access; include consistent styling and responsive behavior. Verify the component's usage instructions before implementing (shadcn-ui inputs/buttons/sheets)."
+        },
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "create",
+          "description": "Implement footer with links to Shipping/Delivery, Returns, Contact, and categories entry points; ensure consistent theme and global visibility. Verify the component's usage instructions before implementing (shadcn-ui)."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "create",
+          "description": "Create Home page with hero, featured categories, and entry points into browsing/search; reuse shared components for consistency. Verify the component's usage instructions before implementing (shadcn-ui cards/buttons)."
+        },
+        {
+          "path": "frontend/src/pages/Categories.tsx",
+          "operation": "create",
+          "description": "Create Categories page that lists/browses categories and links into Product Listing filtered by category. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductListing.tsx",
+          "operation": "create",
+          "description": "Create Product Listing page with filters/sort/search UI and incremental loading; links to Product Details. Verify the component's usage instructions before implementing (shadcn-ui selects/inputs)."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetails.tsx",
+          "operation": "create",
+          "description": "Create Product Details page showing images, pricing, description, and add-to-cart actions; link back to listing/category. Verify the component's usage instructions before implementing (shadcn-ui)."
+        },
+        {
+          "path": "frontend/src/pages/Cart.tsx",
+          "operation": "create",
+          "description": "Create Cart page for viewing/updating/removing items and proceeding to Checkout; show totals. Verify the component's usage instructions before implementing (shadcn-ui tables/buttons)."
+        },
+        {
+          "path": "frontend/src/pages/Checkout.tsx",
+          "operation": "create",
+          "description": "Create Checkout page with customer/shipping form, order summary, payment method selection, and submission flow to order confirmation. Verify the component's usage instructions before implementing (shadcn-ui form inputs)."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmation.tsx",
+          "operation": "create",
+          "description": "Create Order Confirmation page that displays order id, totals, payment instructions, and provides payment reference submission UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ShippingDelivery.tsx",
+          "operation": "create",
+          "description": "Create Shipping/Delivery info page describing worldwide delivery at a high level (regions, timelines, disclaimer). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Returns.tsx",
+          "operation": "create",
+          "description": "Create Returns info page with clear policy messaging in English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Contact.tsx",
+          "operation": "create",
+          "description": "Create Contact page with WhatsApp click-to-chat entry and other basic contact info in English. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Show a site-wide “60% off on all products” promotion and display compare-at vs discounted pricing across product cards and product details.",
+      "acceptanceCriteria": [
+        "A visible promotion banner appears on all pages.",
+        "Product cards and product detail pages show both compare price (strikethrough) and current reasonable/discounted price."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/promo/PromoBar.tsx",
+          "operation": "create",
+          "description": "Create a site-wide announcement/promo bar displaying “60% off on all products” and render it in the shared layout across all pages. Verify the component's usage instructions before implementing (shadcn-ui)."
+        },
+        {
+          "path": "frontend/src/components/products/PriceDisplay.tsx",
+          "operation": "create",
+          "description": "Create a reusable pricing display that shows compare-at (strikethrough) and discounted/current price; supports products that already include comparePrice and can derive a compare value when missing. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/pricing.ts",
+          "operation": "create",
+          "description": "Add helpers to compute/format discounted and compare-at prices consistently (including 60% off messaging alignment) for product list and detail UIs."
+        },
+        {
+          "path": "frontend/src/components/products/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create product card UI showing image, title, and PriceDisplay with compare-at vs discounted pricing; used in listing/search results. Verify the component's usage instructions before implementing (shadcn-ui card/button)."
+        },
+        {
+          "path": "frontend/src/pages/ProductListing.tsx",
+          "operation": "modify",
+          "description": "Wire PromoBar/PriceDisplay into the listing UI so each product card shows compare and current price and the promotion remains visible via the shared layout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetails.tsx",
+          "operation": "modify",
+          "description": "Wire PriceDisplay into product details so compare price and discounted price are shown clearly alongside the promotion. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Layout.tsx",
+          "operation": "modify",
+          "description": "Render PromoBar globally so the promotion banner appears on all pages. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add worldwide delivery messaging site-wide (notably on Home and Checkout) and provide a Shipping/Delivery page linked from the footer.",
+      "acceptanceCriteria": [
+        "Worldwide delivery message is visible on Home and Checkout pages.",
+        "A dedicated Shipping/Delivery page exists and is linked from the footer."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/shipping/WorldwideDeliveryBadge.tsx",
+          "operation": "create",
+          "description": "Create a reusable “We deliver worldwide” message/badge component for prominent placement on Home and Checkout. Verify the component's usage instructions before implementing (shadcn-ui)."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Place the WorldwideDeliveryBadge prominently on the Home page near the hero/promo content. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Checkout.tsx",
+          "operation": "modify",
+          "description": "Place the WorldwideDeliveryBadge prominently on the Checkout page near shipping details and order summary. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ShippingDelivery.tsx",
+          "operation": "modify",
+          "description": "Fill in worldwide shipping content: regions overview, typical timelines, and disclaimer that exact timelines vary; ensure English UI text."
+        },
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "modify",
+          "description": "Add a footer link to the Shipping/Delivery page and ensure it is visible across the site via the shared layout. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Ensure the UI can browse a very large (10,000+) synthetic catalog efficiently with categories and incremental loading (pagination/infinite scroll).",
+      "acceptanceCriteria": [
+        "At least 10,000 products are available to browse in the UI.",
+        "Categories are visible and usable for browsing/filtering.",
+        "Product list pages remain performant via pagination/infinite scroll (no attempt to render all products at once)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useProducts.ts",
+          "operation": "create",
+          "description": "Create React Query hooks to load product pages incrementally (page/pageSize) and to fetch product details; use backend capabilities via the existing core-infrastructure backend client. Verify the component's usage instructions before implementing (core-infrastructure + React Query)."
+        },
+        {
+          "path": "frontend/src/hooks/useCategories.ts",
+          "operation": "create",
+          "description": "Create a categories-loading hook that derives/normalizes category data for browsing/filtering (using backend product/category capabilities available). Verify the component's usage instructions before implementing (React Query)."
+        },
+        {
+          "path": "frontend/src/pages/ProductListing.tsx",
+          "operation": "modify",
+          "description": "Implement incremental loading (pagination controls or infinite load) using React Query so the page remains performant with large catalogs; avoid rendering all products at once. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/products/ProductGrid.tsx",
+          "operation": "create",
+          "description": "Create a virtualized-friendly grid/list wrapper for product cards and loading states to support incremental rendering patterns. Verify the component's usage instructions before implementing (shadcn-ui skeletons/spinners where available)."
+        },
+        {
+          "path": "frontend/src/pages/Categories.tsx",
+          "operation": "modify",
+          "description": "Ensure categories are visible and link into listing filtered by category; keep interactions fast and avoid expensive client-side operations across all products. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add product browsing features: search, category filtering, sorting, and pagination/infinite loading using React Query.",
+      "acceptanceCriteria": [
+        "Search returns matching products by title/keywords.",
+        "Users can filter by category and sort by price.",
+        "Product list loads incrementally (pagination/infinite load) and does not freeze with large catalogs."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/search/SearchInput.tsx",
+          "operation": "create",
+          "description": "Create a search input component (debounced) for header and listing pages to query products by keywords. Verify the component's usage instructions before implementing (shadcn-ui input)."
+        },
+        {
+          "path": "frontend/src/components/products/SortSelect.tsx",
+          "operation": "create",
+          "description": "Create a sort selector (e.g., price low-to-high / high-to-low) that controls listing query parameters. Verify the component's usage instructions before implementing (shadcn-ui select)."
+        },
+        {
+          "path": "frontend/src/components/products/CategoryFilter.tsx",
+          "operation": "create",
+          "description": "Create a category filter control that uses loaded categories and applies a selected category to the listing view. Verify the component's usage instructions before implementing (shadcn-ui)."
+        },
+        {
+          "path": "frontend/src/pages/ProductListing.tsx",
+          "operation": "modify",
+          "description": "Wire search, category filtering, sorting, and React Query incremental loading together; ensure interactions update results without blocking the UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Wire SearchInput into the header and connect it to listing navigation (e.g., route/query-state) so users can search from anywhere. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useProducts.ts",
+          "operation": "modify",
+          "description": "Add React Query functions for search and sorting/paged listings using backend capabilities (searchProducts, getProductPage, and/or category-specific loading) while keeping UI responsive. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement cart and checkout flow (customer + shipping details, order summary) and submit checkout to backend, then show an order confirmation experience.",
+      "acceptanceCriteria": [
+        "Users can add/remove/update quantities in cart and see totals.",
+        "Checkout collects customer + shipping details and creates an order in the backend.",
+        "Order confirmation page shows order id and payment instructions."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create a client-side cart state hook (with persistence such as localStorage) supporting add/remove/update quantity and computing totals. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/cart/CartLineItem.tsx",
+          "operation": "create",
+          "description": "Create a reusable cart line item component (quantity controls, remove action, price display). Verify the component's usage instructions before implementing (shadcn-ui buttons/inputs)."
+        },
+        {
+          "path": "frontend/src/pages/Cart.tsx",
+          "operation": "modify",
+          "description": "Wire useCart and CartLineItem into the Cart page with totals and a prominent CTA to proceed to Checkout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCheckout.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook to submit checkout data + cart to the backend startCheckout capability and return order id/instructions/total for confirmation display. Verify the component's usage instructions before implementing (core-infrastructure + React Query)."
+        },
+        {
+          "path": "frontend/src/pages/Checkout.tsx",
+          "operation": "modify",
+          "description": "Implement the customer/shipping form (name, email/phone, address, country), order summary, and submission using useCheckout; route to Order Confirmation on success. Verify the component's usage instructions before implementing (shadcn-ui form controls)."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmation.tsx",
+          "operation": "modify",
+          "description": "Display order id and payment instructions from the checkout result; include an order summary view using the cart snapshot used at checkout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure routes and navigation for Cart → Checkout → Order Confirmation are wired and reachable; prevent orphan pages. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add payment method selection (eSewa/PayPal), show clear payment instructions using provided identifiers, and allow submitting a payment reference/transaction id for the order.",
+      "acceptanceCriteria": [
+        "Checkout allows selecting eSewa or PayPal.",
+        "Order confirmation shows eSewa number (9707119897) and PayPal email (rewal1242@gmail.com) exactly as provided.",
+        "A payment reference/transaction id can be submitted and is persisted on the order record."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/checkout/PaymentMethodSelector.tsx",
+          "operation": "create",
+          "description": "Create a payment method selection control for eSewa and PayPal used in Checkout. Verify the component's usage instructions before implementing (shadcn-ui radio/select components)."
+        },
+        {
+          "path": "frontend/src/components/checkout/PaymentInstructions.tsx",
+          "operation": "create",
+          "description": "Create a component that renders clear, English payment instructions and displays eSewa number 9707119897 and PayPal email rewal1242@gmail.com exactly as provided; reused in Checkout and Order Confirmation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/checkout/PaymentReferenceForm.tsx",
+          "operation": "create",
+          "description": "Create a form for entering and submitting a payment reference/transaction id tied to an order id (calls backend confirmPayment capability). Verify the component's usage instructions before implementing (shadcn-ui form controls)."
+        },
+        {
+          "path": "frontend/src/hooks/usePaymentConfirmation.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook that submits (orderId, paymentReference) to the backend confirmPayment capability and updates UI success/error state. Verify the component's usage instructions before implementing (core-infrastructure + React Query)."
+        },
+        {
+          "path": "frontend/src/pages/Checkout.tsx",
+          "operation": "modify",
+          "description": "Wire PaymentMethodSelector and PaymentInstructions into Checkout; include an input for payment reference/transaction id that can be submitted (either during checkout or immediately after in confirmation) without requiring real gateway integration. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmation.tsx",
+          "operation": "modify",
+          "description": "Show payment method-specific instructions and identifiers and render PaymentReferenceForm to attach a payment reference to the created order. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add WhatsApp click-to-chat contact link using number 9707119897 and show it in header/footer and Contact page.",
+      "acceptanceCriteria": [
+        "A WhatsApp link opens WhatsApp (web/app) to chat with +9707119897 (formatted correctly for WhatsApp click-to-chat).",
+        "The WhatsApp contact is visible in at least two places (e.g., header and Contact page)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/contact/WhatsAppLink.tsx",
+          "operation": "create",
+          "description": "Create a reusable “Chat on WhatsApp” link component that uses WhatsApp click-to-chat format for 9707119897 and displays +9707119897 in the UI. Verify the component's usage instructions before implementing (shadcn-ui button/link styling)."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Add the WhatsAppLink into the header navigation area for global visibility. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "modify",
+          "description": "Add the WhatsAppLink into the footer for global visibility. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Contact.tsx",
+          "operation": "modify",
+          "description": "Render the WhatsAppLink prominently on the Contact page with clear English helper text. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add static branding assets (logo + hero/banner + category thumbnails) under frontend/public/assets/generated and use them in the UI (no backend image serving).",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are used in the UI (logo + at least one hero/banner image).",
+        "No backend endpoints are used to deliver these branding images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/lifecart-nepal-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add generated static logo asset to be referenced by the header/metadata UI."
+        },
+        {
+          "path": "frontend/public/assets/generated/lifecart-nepal-hero.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add generated static hero banner asset to be referenced by the Home page hero section."
+        },
+        {
+          "path": "frontend/public/assets/generated/lifecart-category-set-01.dim_800x800.png",
+          "operation": "create",
+          "description": "Add generated static category thumbnail set asset to be referenced by category cards on Home/Categories pages."
+        },
+        {
+          "path": "frontend/src/components/branding/BrandLogo.tsx",
+          "operation": "create",
+          "description": "Create a reusable brand logo component that renders the static logo from frontend/public/assets/generated/lifecart-nepal-logo.dim_512x512.png. Verify the component's usage instructions before implementing (shadcn-ui for consistent sizing/spacing)."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Render the hero section using frontend/public/assets/generated/lifecart-nepal-hero.dim_1600x600.png and include calls-to-action into Categories/Product Listing. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/categories/CategoryCard.tsx",
+          "operation": "create",
+          "description": "Create category card UI that uses the generated thumbnail set image frontend/public/assets/generated/lifecart-category-set-01.dim_800x800.png as a consistent visual placeholder (reused as needed) without backend image serving. Verify the component's usage instructions before implementing (shadcn-ui card)."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Use BrandLogo in the header next to “LifeCart Nepal” text for consistent branding on all pages. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

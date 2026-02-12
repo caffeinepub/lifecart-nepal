@@ -1,0 +1,237 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-cohesive-attractive-visual-theme-for-the-lifecart-nepal-storefront-colors-typography-spacing-and-component-styling-and-apply-it-consistently-across-all-pages-use-an-energetic-retail-look-with-a-nepal-inspired-warm-palette-e-g-saffron-red-accents-with-neutral-backgrounds-and-avoid-blue-purple-as-primary-brand-colors",
+      "featureTitle": "Create a cohesive, attractive visual theme for the LifeCart Nepal storefront (colors, typography, spacing, and component styling) and apply it consistently across all pages. Use an energetic retail look with a Nepal-inspired warm palette (e.g., saffron/red accents with neutral backgrounds) and avoid blue/purple as primary brand colors.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-core-storefront-pages-and-navigation-for-a-marketplace-style-experience-home-categories-product-listing-with-filters-product-details-cart-checkout-order-confirmation-and-basic-informational-pages-shipping-delivery-returns-contact",
+      "featureTitle": "Implement core storefront pages and navigation for a marketplace-style experience: Home, Categories, Product Listing (with filters), Product Details, Cart, Checkout, Order Confirmation, and basic informational pages (Shipping/Delivery, Returns, Contact).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/Footer.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/components/layout/Layout.tsx",
+        "frontend/src/pages/Cart.tsx",
+        "frontend/src/pages/Categories.tsx",
+        "frontend/src/pages/Checkout.tsx",
+        "frontend/src/pages/Contact.tsx",
+        "frontend/src/pages/Home.tsx",
+        "frontend/src/pages/OrderConfirmation.tsx",
+        "frontend/src/pages/ProductDetails.tsx",
+        "frontend/src/pages/ProductListing.tsx",
+        "frontend/src/pages/Returns.tsx",
+        "frontend/src/pages/ShippingDelivery.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-display-a-site-wide-promotion-stating-60-off-on-all-products-prominently-e-g-top-announcement-bar-and-or-hero-section-and-ensure-product-pricing-reflects-a-compare-at-price-vs-discounted-price",
+      "featureTitle": "Display a site-wide promotion stating “60% off on all products” prominently (e.g., top announcement bar and/or hero section) and ensure product pricing reflects a compare-at price vs discounted price.",
+      "files": [
+        "frontend/src/components/layout/Layout.tsx",
+        "frontend/src/components/products/PriceDisplay.tsx",
+        "frontend/src/components/products/ProductCard.tsx",
+        "frontend/src/components/promo/PromoBar.tsx",
+        "frontend/src/pages/ProductDetails.tsx",
+        "frontend/src/pages/ProductListing.tsx",
+        "frontend/src/utils/pricing.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-clear-worldwide-delivery-messaging-across-the-site-e-g-we-deliver-worldwide-and-a-shipping-delivery-page-describing-global-delivery-at-a-high-level-regions-typical-timelines-and-a-disclaimer-that-exact-timelines-vary",
+      "featureTitle": "Add clear worldwide delivery messaging across the site (e.g., “We deliver worldwide”) and a Shipping/Delivery page describing global delivery at a high level (regions, typical timelines, and a disclaimer that exact timelines vary).",
+      "files": [
+        "frontend/src/components/layout/Footer.tsx",
+        "frontend/src/components/shipping/WorldwideDeliveryBadge.tsx",
+        "frontend/src/pages/Checkout.tsx",
+        "frontend/src/pages/Home.tsx",
+        "frontend/src/pages/ShippingDelivery.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-seed-the-application-with-a-large-catalog-of-at-least-10-000-product-entries-and-a-comprehensive-category-hierarchy-suitable-for-a-general-marketplace-amazon-flipkart-like-breadth-using-generated-synthetic-product-data-not-scraped-and-a-reusable-pool-of-high-quality-license-safe-placeholder-images",
+      "featureTitle": "Seed the application with a large catalog of at least 10,000 product entries and a comprehensive category hierarchy suitable for a general marketplace (Amazon/Flipkart-like breadth), using generated/synthetic product data (not scraped) and a reusable pool of high-quality, license-safe placeholder images.",
+      "files": [
+        "frontend/src/components/products/ProductGrid.tsx",
+        "frontend/src/hooks/useCategories.ts",
+        "frontend/src/hooks/useProducts.ts",
+        "frontend/src/pages/Categories.tsx",
+        "frontend/src/pages/ProductListing.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-product-browsing-ui-features-search-category-filtering-sorting-e-g-price-low-to-high-high-to-low-and-pagination-or-infinite-loading-using-react-query",
+      "featureTitle": "Implement product browsing UI features: search, category filtering, sorting (e.g., price low-to-high/high-to-low), and pagination or infinite loading using React Query.",
+      "files": [
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/components/products/CategoryFilter.tsx",
+        "frontend/src/components/products/SortSelect.tsx",
+        "frontend/src/components/search/SearchInput.tsx",
+        "frontend/src/hooks/useProducts.ts",
+        "frontend/src/pages/ProductListing.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-cart-and-checkout-flow-with-customer-details-name-email-phone-shipping-address-country-and-order-summary-orders-should-be-stored-in-the-backend-with-status-pending-payment-after-checkout-submission",
+      "featureTitle": "Implement cart and checkout flow with customer details (name, email/phone, shipping address, country) and order summary. Orders should be stored in the backend with status “Pending Payment” after checkout submission.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/cart/CartLineItem.tsx",
+        "frontend/src/hooks/useCart.ts",
+        "frontend/src/hooks/useCheckout.ts",
+        "frontend/src/pages/Cart.tsx",
+        "frontend/src/pages/Checkout.tsx",
+        "frontend/src/pages/OrderConfirmation.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-payment-method-selection-on-checkout-for-esewa-and-paypal-and-present-clear-payment-instructions-using-the-provided-identifiers-esewa-number-9707119897-and-paypal-email-rewal1242-gmail-com-include-a-field-for-customers-to-enter-a-payment-reference-transaction-id-and-submit-it-to-attach-to-the-order",
+      "featureTitle": "Add payment method selection on checkout for eSewa and PayPal and present clear payment instructions using the provided identifiers: eSewa number 9707119897 and PayPal email rewal1242@gmail.com. Include a field for customers to enter a payment reference/transaction id and submit it to attach to the order.",
+      "files": [
+        "frontend/src/components/checkout/PaymentInstructions.tsx",
+        "frontend/src/components/checkout/PaymentMethodSelector.tsx",
+        "frontend/src/components/checkout/PaymentReferenceForm.tsx",
+        "frontend/src/hooks/usePaymentConfirmation.ts",
+        "frontend/src/pages/Checkout.tsx",
+        "frontend/src/pages/OrderConfirmation.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-whatsapp-integration-as-a-chat-on-whatsapp-contact-entry-using-the-provided-number-9707119897-implemented-as-a-whatsapp-click-to-chat-link-and-shown-in-the-header-footer-and-contact-page",
+      "featureTitle": "Add WhatsApp integration as a “Chat on WhatsApp” contact entry using the provided number 9707119897, implemented as a WhatsApp click-to-chat link and shown in the header/footer and Contact page.",
+      "files": [
+        "frontend/src/components/contact/WhatsAppLink.tsx",
+        "frontend/src/components/layout/Footer.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/pages/Contact.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-static-branding-assets-and-hero-imagery-to-support-the-storefront-and-render-them-from-the-frontend-static-assets-folder-do-not-serve-images-through-the-backend",
+      "featureTitle": "Add static branding assets and hero imagery to support the storefront, and render them from the frontend static assets folder (do not serve images through the backend).",
+      "files": [
+        "frontend/src/components/branding/BrandLogo.tsx",
+        "frontend/src/components/categories/CategoryCard.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/pages/Home.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
